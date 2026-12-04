@@ -1,0 +1,245 @@
+nums = []
+for i in range(5):
+    nums.append(int(input().strip()))
+
+nums.sort()
+
+# พิมพ์ตัวเลขที่เรียงแล้วคั่นด้วยช่องว่าง
+out = ""
+for x in nums:
+    out += str(x) + " "
+print(out.strip())
+
+max_val = nums[-1]
+min_val = nums[0]
+
+# นับว่ามีตัวเลขกี่ค่าที่ปรากฏมากกว่า 1 ครั้ง
+dups = 0
+checked = []
+for x in nums:
+    if x not in checked:
+        checked.append(x)
+        if nums.count(x) > 1:
+            dups += 1
+
+print("Max:", max_val)
+print("Min:", min_val)
+print("Duplicates:", dups)
+
+def find_max_min(nums):
+    mx = nums[0]
+    mn = nums[0]
+    for x in nums:
+        if x > mx:
+            mx = x
+        if x < mn:
+            mn = x
+    return mx, mn
+
+n = int(input().strip())
+parts = input().strip().split()
+nums = []
+for i in range(n):
+    nums.append(int(parts[i]))
+
+max_val, min_val = find_max_min(nums)
+print("Max:", max_val)
+print("Min:", min_val)
+
+unique_nums = []
+
+for i in range(5):
+    x = int(input().strip())
+    if x not in unique_nums:
+        unique_nums.append(x)
+
+line = ""
+for x in unique_nums:
+    line += str(x) + " "
+print(line.strip())
+print("Count:", len(unique_nums))
+
+total = 0
+count = 0
+
+while True:
+    x = int(input().strip())
+    if x == 0:
+        break
+    total += x
+    count += 1
+
+if count == 0:
+    print("No data")
+else:
+    avg = total / count
+    print(f"{avg:.2f}")
+
+names = []
+prices = []
+
+n = int(input().strip())
+for i in range(n):
+    parts = input().strip().split()
+    cmd = parts[0]
+    if cmd == "ADD":
+        name = parts[1]
+        price = int(parts[2])
+        names.append(name)
+        prices.append(price)
+    elif cmd == "DEL":
+        name = parts[1]
+        if name in names:
+            idx = names.index(name)
+            names.pop(idx)
+            prices.pop(idx)
+        else:
+            print("Not found")
+
+total = 0
+for i in range(len(names)):
+    print(names[i], prices[i])
+    total += prices[i]
+
+print("Total:", total)
+
+items = []
+
+while True:
+    cmd = int(input().strip())
+    if cmd == 1:
+        name = input().strip()
+        items.append(name)
+        print("Added " + name)
+    elif cmd == 2:
+        if len(items) == 0:
+            print("Empty")
+        else:
+            for i in range(len(items)):
+                print(str(i + 1) + ". " + items[i])
+    elif cmd == 3:
+        items.clear()
+        print("Cleared")
+    elif cmd == 4:
+        print("Bye")
+        break
+
+people = []
+for i in range(5):
+    people.append(input().strip())
+
+target = input().strip()
+
+found_idx = -1
+for i in range(len(people)):
+    if people[i] == target:
+        found_idx = i
+        break
+
+if found_idx != -1:
+    print(found_idx)
+else:
+    print("Not found")
+
+words = []
+for i in range(5):
+    words.append(input().strip())
+
+reversed_words = []
+for i in range(len(words) - 1, -1, -1):
+    reversed_words.append(words[i])
+
+print(" ".join(reversed_words))
+
+import random
+
+n = int(input().strip())
+players = []
+for i in range(n):
+    players.append(input().strip())
+
+random.shuffle(players)
+
+half = n // 2
+team_a = players[:half]
+team_b = players[half:]
+
+print("Team A:", " ".join(team_a))
+print("Team B:", " ".join(team_b))
+
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    return a / b
+
+while True:
+    text = input().strip()
+    if text == "exit":
+        break
+
+    parts = text.split()
+    a = int(parts[0])
+    op = parts[1]
+    b = int(parts[2])
+
+    if op == "+":
+        print(add(a, b))
+    elif op == "-":
+        print(subtract(a, b))
+    elif op == "*":
+        print(multiply(a, b))
+    elif op == "/":
+        if b == 0:
+            print("Error")
+        else:
+            ans = divide(a, b)
+            print(f"{ans:.2f}")
+```[cite: 11, 12]
+
+def count_vowels(text):
+    vowels = "aeiouAEIOU"
+    cnt = 0
+    for ch in text:
+        if ch in vowels:
+            cnt += 1
+    return cnt
+
+sentence = input().rstrip("\n")
+print(count_vowels(sentence))
+
+wrong = 0
+
+while True:
+    pw = input().strip()
+    if pw == "python123":
+        print("Welcome")
+        print("Wrong attempts:", wrong)
+        break
+    else:
+        print("Wrong password")
+        wrong += 1
+
+import random
+
+secret = int(input().strip())
+
+tries = 0
+
+while True:
+    guess = int(input().strip())
+    tries += 1
+
+    if guess > secret:
+        print("สูงไป")
+    elif guess < secret:
+        print("ต่ำไป")
+    else:
+        print(f"ถูกต้อง! ทาย {tries} ครั้ง")
+        break
